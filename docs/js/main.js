@@ -113,7 +113,7 @@
     modalGameId: null,
     modalDraft: null,       // { cpu: {...}|null, gpu: { name, score }, ram: '16' }
     page: 1,                // Página actual de la cuadrícula
-    pageSize: 51,           // Juegos por página
+    pageSize: 10,           // Juegos por página
     pagination: null        // { total, page, totalPages }
   };
 
