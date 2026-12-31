@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - mipclocorre</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Contacto</h1>
+    </header>
+
+    <main>
+      <p>Si tienes dudas, sugerencias o necesitas ayuda con el estimador de FPS, escríbenos a:</p>
+
+      <div class="contact-card">
+        <p><strong>Nombre:</strong> Ruben Diaz Mimbrero</p>
+        <p><strong>Correo:</strong> <a href="mailto:rubendiazmim@gmail.com">rubendiazmim@gmail.com</a></p>
+        <p><strong>País:</strong> España</p>
+      </div>
+
+      <p>También puedes usar el formulario de abajo para enviarnos un mensaje:</p>
+
+      <form action="https://formspree.io/f/TU_ID_DE_FORMSPREE" method="POST">
+        <label for="nombre">Nombre:</label><br>
+        <input type="text" id="nombre" name="nombre" required><br><br>
+
+        <label for="correo">Correo electrónico:</label><br>
+        <input type="email" id="correo" name="correo" required><br><br>
+
+        <label for="mensaje">Mensaje:</label><br>
+        <textarea id="mensaje" name="mensaje" rows="5" required></textarea><br><br>
+
+        <button type="submit">Enviar mensaje</button>
+      </form>
+
+      <p style="font-size: 0.9em; color: #666;">
+        Nota: El formulario utiliza Formspree (servicio externo). Si prefieres, escríbenos directamente por correo electrónico.
+      </p>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Ruben Diaz Mimbrero. Todos los derechos reservados.</p>
+      <p><a href="index.html">Volver al inicio</a> | <a href="privacy-policy.html">Política de Privacidad</a></p>
+    </footer>
+  </div>
+</body>
+</html>
