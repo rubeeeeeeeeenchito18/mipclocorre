@@ -33,7 +33,7 @@ Este proyecto está bajo la licencia [MIT](LICENSE).
 
 **Ruben Diaz Mimbrero**  
 📧 rubendiazmim@gmail.com  
-🇪🇸 España
+:es:
 
 ---
 
