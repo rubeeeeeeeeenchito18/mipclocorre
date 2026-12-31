@@ -2,6 +2,8 @@
 
 Estimador de FPS para juegos de PC basado en tu hardware detectado.
 
+**🌐 Pruébalo en vivo:** https://rubeeeeeeeeenchito18.github.io/mipclocorre/
+
 ## 🎮 ¿Qué es mipclocorre?
 
 **mipclocorre** es una herramienta web gratuita que estima los frames por segundo (FPS) que obtendrás en más de 3.000 juegos de PC. Detecta automáticamente tu tarjeta gráfica mediante WebGL, te permite elegir tu procesador (Intel o AMD) y tu memoria RAM, y calcula el rendimiento esperado en resoluciones 1080p, 1440p y 4K.
@@ -14,10 +16,14 @@ Incluye además:
 
 ## 🚀 Cómo usarlo
 
-1. Abre el archivo `public/index.html` en cualquier navegador moderno.
-2. La GPU se detectará automáticamente mediante WebGL.
-3. Selecciona tu CPU y RAM en la barra superior.
-4. Explora el grid de juegos, usa el buscador o abre el modal **"Simulador de Mejoras"**.
+**Opción 1 (en línea):** Entra a https://rubeeeeeeeeenchito18.github.io/mipclocorre/
+
+**Opción 2 (local):** Abre el archivo `docs/index.html` en cualquier navegador moderno.
+
+Luego:
+1. La GPU se detectará automáticamente mediante WebGL.
+2. Selecciona tu CPU y RAM en la barra superior.
+3. Explora el grid de juegos, usa el buscador o abre el modal **"Simulador de Mejoras"**.
 
 ## 🛠️ Tecnologías
 
