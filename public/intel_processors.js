@@ -1,0 +1,78 @@
+/* ============================================================
+   mipclocorre — Procesadores Intel (puntuacion interna)
+   ============================================================ */
+
+var INTEL_PROCESSORS = [
+  // Intel Core i3
+  { name: 'Core i3-8100', score: 45, family: 'Intel Core i3' },
+  { name: 'Core i3-9100F', score: 50, family: 'Intel Core i3' },
+  { name: 'Core i3-10100F', score: 55, family: 'Intel Core i3' },
+  { name: 'Core i3-10105F', score: 58, family: 'Intel Core i3' },
+  { name: 'Core i3-12100', score: 70, family: 'Intel Core i3' },
+  { name: 'Core i3-12100F', score: 70, family: 'Intel Core i3' },
+  { name: 'Core i3-13100F', score: 75, family: 'Intel Core i3' },
+  { name: 'Core i3-14100F', score: 79, family: 'Intel Core i3' },
+
+  // Intel Core i5
+  { name: 'Core i5-8400', score: 65, family: 'Intel Core i5' },
+  { name: 'Core i5-9400F', score: 70, family: 'Intel Core i5' },
+  { name: 'Core i5-9600K', score: 80, family: 'Intel Core i5' },
+  { name: 'Core i5-10400F', score: 75, family: 'Intel Core i5' },
+  { name: 'Core i5-10600K', score: 85, family: 'Intel Core i5' },
+  { name: 'Core i5-10600KF', score: 85, family: 'Intel Core i5' },
+  { name: 'Core i5-11400F', score: 87, family: 'Intel Core i5' },
+  { name: 'Core i5-11600K', score: 94, family: 'Intel Core i5' },
+  { name: 'Core i5-11600KF', score: 94, family: 'Intel Core i5' },
+  { name: 'Core i5-12400', score: 95, family: 'Intel Core i5' },
+  { name: 'Core i5-12400F', score: 95, family: 'Intel Core i5' },
+  { name: 'Core i5-12600K', score: 120, family: 'Intel Core i5' },
+  { name: 'Core i5-12600KF', score: 120, family: 'Intel Core i5' },
+  { name: 'Core i5-13400F', score: 105, family: 'Intel Core i5' },
+  { name: 'Core i5-13500', score: 126, family: 'Intel Core i5' },
+  { name: 'Core i5-13600K', score: 135, family: 'Intel Core i5' },
+  { name: 'Core i5-13600KF', score: 135, family: 'Intel Core i5' },
+  { name: 'Core i5-14400F', score: 110, family: 'Intel Core i5' },
+  { name: 'Core i5-14600K', score: 140, family: 'Intel Core i5' },
+  { name: 'Core i5-14600KF', score: 140, family: 'Intel Core i5' },
+
+  // Intel Core i7
+  { name: 'Core i7-8700K', score: 90, family: 'Intel Core i7' },
+  { name: 'Core i7-9700K', score: 95, family: 'Intel Core i7' },
+  { name: 'Core i7-9700KF', score: 95, family: 'Intel Core i7' },
+  { name: 'Core i7-10700F', score: 98, family: 'Intel Core i7' },
+  { name: 'Core i7-10700K', score: 100, family: 'Intel Core i7' },
+  { name: 'Core i7-10700KF', score: 100, family: 'Intel Core i7' },
+  { name: 'Core i7-11700F', score: 105, family: 'Intel Core i7' },
+  { name: 'Core i7-11700K', score: 108, family: 'Intel Core i7' },
+  { name: 'Core i7-11700KF', score: 108, family: 'Intel Core i7' },
+  { name: 'Core i7-12700F', score: 134, family: 'Intel Core i7' },
+  { name: 'Core i7-12700K', score: 140, family: 'Intel Core i7' },
+  { name: 'Core i7-12700KF', score: 140, family: 'Intel Core i7' },
+  { name: 'Core i7-13700F', score: 149, family: 'Intel Core i7' },
+  { name: 'Core i7-13700K', score: 155, family: 'Intel Core i7' },
+  { name: 'Core i7-13700KF', score: 155, family: 'Intel Core i7' },
+  { name: 'Core i7-14700F', score: 157, family: 'Intel Core i7' },
+  { name: 'Core i7-14700K', score: 160, family: 'Intel Core i7' },
+  { name: 'Core i7-14700KF', score: 160, family: 'Intel Core i7' },
+
+  // Intel Core i9 y Core Ultra
+  { name: 'Core i9-9900K', score: 105, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core i9-9900KF', score: 105, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core i9-10900K', score: 110, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core i9-10900KF', score: 110, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core i9-11900K', score: 112, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core i9-11900KF', score: 112, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core i9-12900K', score: 160, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core i9-12900KF', score: 160, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core i9-13900K', score: 175, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core i9-13900KF', score: 175, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core i9-13900KS', score: 179, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core i9-14900K', score: 180, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core i9-14900KF', score: 180, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core i9-14900KS', score: 184, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core Ultra 5 245K', score: 148, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core Ultra 5 245KF', score: 148, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core Ultra 7 265K', score: 166, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core Ultra 7 265KF', score: 166, family: 'Intel Core i9 / Core Ultra' },
+  { name: 'Core Ultra 9 285K', score: 182, family: 'Intel Core i9 / Core Ultra' }
+];

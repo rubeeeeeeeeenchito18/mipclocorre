@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mipclocorre — ¿Tu PC corre?</title>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+  <div class="launcher">
+
+    <!-- Barra superior tipo píldora: logo, pestañas y estado del PC -->
+    <header class="topbar">
+      <div class="logo"><span class="logo-accent">mipc</span>locorre</div>
+      <nav class="nav-pills" aria-label="Vistas">
+        <button type="button" class="nav-pill active" id="navGames">Juegos</button>
+      </nav>
+      <div class="top-chips">
+        <div class="chip gpu" id="gpuChip" title="GPU detectada via WebGL">
+          <span class="gpu-dot" id="gpuDot"></span>
+          <span id="gpuName">Detectando GPU...</span>
+        </div>
+        <div class="chip ram-detected" id="ramDetectedChip" style="display:none;">
+          <span id="ramDetectedText">RAM detectada: -- GB</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Barra de filtros: buscador combinado, marca, CPU y RAM -->
+    <section class="filterbar" aria-label="Filtros">
+      <div class="searchbox">
+        <input type="text" id="searchInput" autocomplete="off" spellcheck="false"
+               placeholder="Buscar juego o CPU (ej. i5, Ryzen 7, Cyberpunk)..."
+               aria-label="Buscar juego o CPU">
+      </div>
+
+      <div class="brand-picker-wrap">
+        <div class="brand-badge brand-intel" id="brandBadge">INTEL</div>
+        <select id="brandSelect" class="brand-select-hidden" aria-label="Marca de procesador">
+          <option value="Intel">Intel</option>
+          <option value="AMD">AMD</option>
+        </select>
+      </div>
+
+      <div class="select-wrap cpu-wrap">
+        <select id="procSelect" aria-label="Procesador"></select>
+      </div>
+
+      <div class="select-wrap ram-wrap">
+        <select id="ramSelect" aria-label="Memoria RAM">
+          <option value="8">8 GB RAM</option>
+          <option value="16" selected>16 GB RAM</option>
+          <option value="32">32 GB RAM</option>
+          <option value="64">64 GB RAM</option>
+        </select>
+      </div>
+
+      <div class="select-wrap genre-wrap">
+        <select id="genreSelect" aria-label="Género">
+          <option value="">Todos los géneros</option>
+        </select>
+      </div>
+
+      <div class="select-wrap sort-wrap">
+        <select id="sortSelect" aria-label="Ordenar resultados">
+          <option value="name">Nombre (A → Z)</option>
+          <option value="fps1080desc">FPS 1080p (mayor → menor)</option>
+          <option value="fps1080asc">FPS 1080p (menor → mayor)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Comparación estimada con el resto del mundo -->
+    <section class="world-panel" aria-label="Comparación estimada con el resto del mundo">
+      <div class="world-stat">
+        <div class="world-label">Tu PC frente al resto del mundo</div>
+        <div class="world-value" id="worldBetter">—</div>
+        <div class="world-sub" id="worldRank">—</div>
+        <div class="world-meter" aria-hidden="true"><span id="worldMeter"></span></div>
+      </div>
+      <div class="world-divider" aria-hidden="true"></div>
+      <div class="world-stat">
+        <div class="world-label">Gente que tiene un PC como el tuyo</div>
+        <div class="world-value" id="worldShare">—</div>
+        <div class="world-sub" id="worldShareSub">—</div>
+      </div>
+      <span class="world-tag" title="Los porcentajes son una estimación orientativa basada en una distribución aproximada del hardware mundial, no un censo real.">Estimación</span>
+    </section>
+
+    <div class="results-row">
+      <div class="results-count" id="resultCount">Mostrando 12 de 12 juegos</div>
+      <button type="button" class="btn-clear" id="clearSearch" hidden>Limpiar búsqueda</button>
+    </div>
+
+    <!-- Catálogo de juegos populares (ticker horizontal) -->
+    <section class="ticker-section" aria-label="Juegos populares">
+      <div class="ticker-label">Más populares</div>
+      <div class="ticker-wrap">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </section>
+
+    <!-- Encabezado: Añadidos recientemente (mismo estilo visual que Más populares) -->
+    <section class="ticker-section" aria-label="Juegos añadidos recientemente">
+      <div class="ticker-label">Añadidos recientemente</div>
+    </section>
+
+    <div class="games-grid" id="grid">
+      <!-- Skeleton mientras se detecta la GPU -->
+      <div class="skeleton-list" id="gridSkeleton">
+        <div class="skeleton-card">
+          <div class="skeleton-cover"></div>
+          <div class="skeleton-info">
+            <div class="skeleton-title"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line short"></div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-cover"></div>
+          <div class="skeleton-info">
+            <div class="skeleton-title"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line short"></div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-cover"></div>
+          <div class="skeleton-info">
+            <div class="skeleton-title"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line short"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pagination-wrap" id="paginationWrap">
+      <div class="pagination" id="pagination"></div>
+    </div>
+
+  </div>
+
+  <!-- Modal: Simulador de mejoras (se abre al pulsar el botón circular de cada juego) -->
+  <div class="modal-overlay" id="modal" aria-hidden="true">
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalGame">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
+
+      <div class="modal-head">
+        <img class="modal-cover" id="modalCover" alt="">
+        <div class="modal-head-text">
+          <div class="modal-eyebrow">Simulador de mejoras</div>
+          <h2 class="modal-game" id="modalGame">—</h2>
+          <p class="modal-current" id="modalCurrent"></p>
+        </div>
+      </div>
+
+      <div class="sim-panel">
+        <div class="sim-impact" id="modalImpact"></div>
+        <div class="sim-stats">
+          <div class="sim-stat">
+            <div class="stat-label">1080p</div>
+            <div class="stat-value" id="modalFps1080">—</div>
+            <div class="stat-sub" id="modalActual1080"></div>
+          </div>
+          <div class="sim-stat">
+            <div class="stat-label">1440p</div>
+            <div class="stat-value" id="modalFps1440">—</div>
+            <div class="stat-sub" id="modalActual1440"></div>
+          </div>
+          <div class="sim-stat">
+            <div class="stat-label">4K</div>
+            <div class="stat-value" id="modalFps4k">—</div>
+            <div class="stat-sub" id="modalActual4k"></div>
+          </div>
+          <div class="sim-stat">
+            <div class="stat-label">Estado</div>
+            <div class="stat-value"><span class="status-chip tag-ok" id="modalTag">—</span></div>
+            <div class="stat-sub" id="modalActualTag"></div>
+          </div>
+          <div class="sim-stat">
+            <div class="stat-label">Índice de rendimiento</div>
+            <div class="stat-value" id="modalIndex">—</div>
+            <div class="stat-sub" id="modalBottleneck"></div>
+          </div>
+          <div class="sim-stat">
+            <div class="stat-label">Tu PC frente al mundo</div>
+            <div class="stat-value" id="modalWorldBetter">—</div>
+            <div class="stat-sub" id="modalWorldRank"></div>
+          </div>
+          <div class="sim-stat">
+            <div class="stat-label">Gente con un PC como el tuyo</div>
+            <div class="stat-value" id="modalWorldShare">—</div>
+            <div class="stat-sub" id="modalWorldShareSub"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recomendador de mejoras integrado dentro del modal (para este juego) -->
+      <div class="upgrade-panel-modal" aria-label="Recomendador de mejoras para este juego">
+        <div class="upgrade-head-modal">
+          <h3 class="upgrade-title-modal">Recomendador de gráfica</h3>
+        </div>
+        <div class="upgrade-controls-modal">
+          <div class="select-wrap upgrade-fps-modal">
+            <select id="modalUpgradeFps" aria-label="FPS objetivo">
+              <option value="30">30 FPS</option>
+              <option value="60" selected>60 FPS</option>
+              <option value="100">100 FPS</option>
+              <option value="144">144 FPS</option>
+              <option value="240">240 FPS</option>
+            </select>
+          </div>
+          <div class="select-wrap upgrade-res-modal">
+            <select id="modalUpgradeRes" aria-label="Resolución">
+              <option value="1080">1080p</option>
+              <option value="1440">1440p</option>
+              <option value="4k">4K</option>
+            </select>
+          </div>
+          <button type="button" class="btn-primary" id="modalBtnUpgradeCalc">Calcular mejora necesaria</button>
+        </div>
+        <div class="upgrade-results-modal" id="modalUpgradeResults">
+          <div class="upgrade-empty">Selecciona un objetivo y pulsa "Calcular mejora necesaria" para ver qué GPU necesitas.</div>
+        </div>
+      </div>
+
+      <p class="sim-note">Los FPS se calculan con tu hardware real detectado (GPU vía WebGL, CPU y RAM de la barra superior). La GPU simulada es solo una hipótesis de mejora para este juego; no se guarda en tu configuración.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">© 2026 <strong>mipclocorre</strong>. Todos los derechos reservados.</p>
+      <p class="footer-rights">Código, diseño, textos y contenido originales protegidos por derechos de autor conforme a la legislación española. Queda prohibida la reproducción total o parcial sin autorización expresa del titular.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts en orden: sin type="module" ni import/export (listo para file://) -->
+  <script src="js/config.js"></script>
+  <script src="intel_processors.js"></script>
+  <script src="amd_processors.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
