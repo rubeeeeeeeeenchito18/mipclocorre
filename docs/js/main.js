@@ -574,7 +574,14 @@
       // Búsqueda activa: todo en una sola página (o paginado normal sobre todos los resultados)
       totalPages = Math.ceil(matched.length / pageSize) || 1;
     } else if (page === 1) {
-      totalPages = 1;
+      // Si hay juegos no recientes, hay página 2; si no, solo hay 1 página
+      var totalNonRecent = 0;
+      for (var i = 0; i < games.length; i++) {
+        var gx = games[i];
+        if (genreFilter && gx.genre !== genreFilter) continue;
+        if (gx.year !== 2026) totalNonRecent++;
+      }
+      totalPages = totalNonRecent > 0 ? 2 : 1;
     } else {
       // Contar juegos no recientes para paginación sin búsqueda
       var totalNonRecent = 0;
@@ -670,15 +677,27 @@
       '<button type="button" class="btn-pagination" data-action="prev"' + (page <= 1 ? ' disabled' : '') + '>Anterior</button>';
 
     var pages = [];
-    if (totalPages <= 7) {
+    var maxVisible = 10; // mostrar hasta 10 páginas numeradas a la vez
+
+    if (totalPages <= maxVisible) {
       for (var i = 1; i <= totalPages; i++) pages.push(i);
     } else {
+      // Siempre mostrar primera y última
       pages.push(1);
-      if (page > 3) pages.push('...');
-      var start = Math.max(2, page - 1);
-      var end = Math.min(totalPages - 1, page + 1);
+
+      // Rango dinámico alrededor de la página actual para completar hasta maxVisible
+      var visibleMiddle = maxVisible - 4; // espacio para: 1, '...', '...', total
+      var start = Math.max(2, page - Math.floor(visibleMiddle / 2));
+      var end = Math.min(totalPages - 1, start + visibleMiddle - 1);
+
+      // Reajustar start si end tocó el límite derecho
+      if (end === totalPages - 1 && start > 2) {
+        start = Math.max(2, end - visibleMiddle + 1);
+      }
+
+      if (start > 2) pages.push('...');
       for (var i = start; i <= end; i++) pages.push(i);
-      if (page < totalPages - 2) pages.push('...');
+      if (end < totalPages - 1) pages.push('...');
       pages.push(totalPages);
     }
 
